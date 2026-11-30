@@ -146,6 +146,22 @@
   font-size: var(--awin-text-h2);
 }
 
+.cards-container.lists .cards-card-body h5 + p {
+  margin-top: 0;
+}
+
+.cards-container.lists .cards-card-body h5 {
+  margin: var(--awin-space-8) 0 var(--awin-space-2);
+  padding: 0;
+  color: var(--awin-color-primary);
+  font-family: var(--awin-font-heading);
+  font-size: var(--awin-text-caption);
+  font-weight: var(--awin-weight-bold);
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .cards-container.two-columns .cards-card-body > p:nth-of-type(2) {
   font-size: var(--awin-text-body-large);
 }

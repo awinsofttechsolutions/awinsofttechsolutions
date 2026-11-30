@@ -46,8 +46,8 @@ export default function decorate(block) {
     }
   }
 
-    decorateInlineColors(block);
-  
+  decorateInlineColors(block);
+
   const section = block.closest('.section');
   if (section) {
     const variants = [
