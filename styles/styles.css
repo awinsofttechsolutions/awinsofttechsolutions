@@ -120,7 +120,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 0;
     background: var(--awin-color-background);
 }
 
