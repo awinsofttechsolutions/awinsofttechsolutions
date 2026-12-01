@@ -839,6 +839,12 @@ export default async function decorate(block) {
 
       if (!job) return;
 
+      const location = getValue(job, FIELDS.location);
+      const mode = getValue(job, FIELDS.mode);
+      const type = getValue(job, FIELDS.type);
+      const experience = getValue(job, FIELDS.experience);
+      const vacancies = getValue(job, FIELDS.vacancies);
+
       document.querySelector('.job-modal-backdrop')?.remove();
 
       const modal = document.createElement('div');
@@ -857,10 +863,11 @@ export default async function decorate(block) {
             </div>
             <button type="button" class="job-modal-close" aria-label="Close dialog">×</button>
             <div class="job-modal-meta">
-              ${getValue(job, FIELDS.location) ? `<span>${getIcon('location-on')}${escapeHTML(getValue(job, FIELDS.location))}</span>` : ''}
-              ${getValue(job, FIELDS.mode) ? `<span>${getIcon('laptop-mac')}${escapeHTML(getValue(job, FIELDS.mode))}</span>` : ''}
-              ${getValue(job, FIELDS.type) ? `<span>${getIcon('description')}${escapeHTML(getValue(job, FIELDS.type))}</span>` : ''}
-              ${getValue(job, FIELDS.experience) ? `<span>${getIcon('workspace-premium')}${escapeHTML(getValue(job, FIELDS.experience))}</span>` : ''}
+              ${location ? `<span>${getIcon('location')}${escapeHTML(location)}</span>` : ''}
+              ${mode ? `<span>${getIcon('schedule')}${escapeHTML(mode)}</span>` : ''}
+              ${type ? `<span>${getIcon('work')}${escapeHTML(type)}</span>` : ''}
+              ${experience ? `<span>${getIcon('experience')}${escapeHTML(experience)}</span>` : ''}
+              ${vacancies ? `<span class="job-vacancies">${getIcon('group')}${escapeHTML(vacancies)} vacancies</span>` : ''}
             </div>
           </div>
           <div class="job-modal-body">
@@ -889,11 +896,13 @@ export default async function decorate(block) {
       `;
 
       document.body.append(modal);
-      document.body.classList.add('job-modal-open');
 
       requestAnimationFrame(() => modal.classList.add('is-visible'));
 
       let closed = false;
+      let closeTimer;
+      let removed = false;
+      let finishClose;
 
       const onModalKeydown = (event) => {
         if (event.key === 'Escape') {
@@ -924,13 +933,35 @@ export default async function decorate(block) {
         }
       };
 
+      const onCloseTransitionEnd = (event) => {
+        if (event.target === modal && event.propertyName === 'opacity') {
+          finishClose();
+        }
+      };
+
+      finishClose = () => {
+        if (removed) return;
+        removed = true;
+        window.clearTimeout(closeTimer);
+        modal.removeEventListener('transitionend', onCloseTransitionEnd);
+        modal.remove();
+        document.removeEventListener('keydown', onModalKeydown);
+        trigger?.focus();
+      };
+
       const closeModal = () => {
         if (closed) return;
         closed = true;
-        modal.remove();
-        document.body.classList.remove('job-modal-open');
-        document.removeEventListener('keydown', onModalKeydown);
-        trigger?.focus();
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          finishClose();
+          return;
+        }
+
+        modal.classList.remove('is-visible');
+        modal.classList.add('is-closing');
+        modal.addEventListener('transitionend', onCloseTransitionEnd);
+        closeTimer = window.setTimeout(finishClose, 350);
       };
 
       modal.querySelectorAll('.job-modal-close, .job-modal-close-button')

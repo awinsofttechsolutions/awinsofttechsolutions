@@ -63,7 +63,9 @@
   background: #202020;
   border: 1px solid #303030;
   border-radius: 10px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color var(--awin-transition-normal),
+    border-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-search-keyword:hover,
@@ -134,7 +136,9 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color var(--awin-transition-normal),
+    border-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-toggle:hover,
@@ -180,7 +184,7 @@
   border-bottom: 2px solid var(--awin-color-primary);
   content: "";
   transform: rotate(45deg) translate(-2px, -2px);
-  transition: transform 0.2s ease;
+  transition: transform var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-chevron.is-open::before {
@@ -195,10 +199,25 @@
   margin: 0;
   padding: 10px 0 0;
   border-top: 1px solid rgb(255 255 255 / 5%);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--awin-transition-normal),
+    transform var(--awin-transition-normal),
+    display var(--awin-transition-normal) allow-discrete;
 }
 
 .recruitments.block .jobs-filter-row[hidden] {
   display: none !important;
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@starting-style {
+  .recruitments.block .jobs-filter-row:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .recruitments.block .jobs-filter-field {
@@ -210,7 +229,9 @@
   background: #1d1d1d;
   border: 1px solid #303030;
   border-radius: 10px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background-color var(--awin-transition-normal),
+    border-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-field:hover {
@@ -287,7 +308,7 @@
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: border-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-select-trigger.is-placeholder {
@@ -319,7 +340,7 @@
   border-bottom: 2px solid var(--awin-color-primary);
   content: "";
   transform: rotate(45deg) translate(-2px, -2px);
-  transition: transform 0.2s ease;
+  transition: transform var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-select-wrapper.is-open .jobs-filter-select-arrow::before {
@@ -339,10 +360,25 @@
   border: 1px solid var(--awin-color-border);
   border-radius: var(--awin-radius-md);
   box-shadow: 0 12px 30px rgb(0 0 0 / 40%);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--awin-transition-normal),
+    transform var(--awin-transition-normal),
+    display var(--awin-transition-normal) allow-discrete;
 }
 
 .recruitments.block .jobs-filter-select-list[hidden] {
   display: none;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@starting-style {
+  .recruitments.block .jobs-filter-select-list:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .recruitments.block .jobs-filter-select-option {
@@ -357,7 +393,9 @@
   font-size: var(--awin-text-body-small);
   text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition:
+    color var(--awin-transition-normal),
+    background-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-select-option:hover,
@@ -431,6 +469,7 @@
   cursor: pointer;
   font-size: 17px;
   line-height: 1;
+  transition: color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-filter-chip button:hover {
@@ -446,6 +485,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  transition: color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-clear-filters:hover {
@@ -495,7 +535,9 @@
   border-radius: 8px;
   text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color var(--awin-transition-normal),
+    background-color var(--awin-transition-normal);
 }
 
 .recruitments.block .jobs-category:hover {
@@ -575,7 +617,10 @@
   background: #1b1b1b;
   border: 1px solid #303030;
   border-radius: 14px;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color var(--awin-transition-normal),
+    border-color var(--awin-transition-normal),
+    transform var(--awin-transition-normal);
 }
 
 .recruitments.block .job-card:hover {
@@ -708,7 +753,10 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: filter 0.2s ease, background 0.2s ease;
+  transition:
+    filter var(--awin-transition-normal),
+    background-color var(--awin-transition-normal),
+    color var(--awin-transition-normal);
 }
 
 .recruitments.block .job-button:hover {
@@ -770,6 +818,14 @@
   border-radius: 7px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    filter var(--awin-transition-normal),
+    transform var(--awin-transition-normal);
+}
+
+.recruitments.block .jobs-reset-button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 .recruitments.block .jobs-error {
@@ -777,10 +833,6 @@
   color: #ffb4ab;
   background: #2a1717;
   border-radius: 9px;
-}
-
-.job-modal-open {
-  overflow: hidden;
 }
 
 .job-modal-backdrop {
@@ -792,25 +844,35 @@
   justify-content: center;
   padding: 20px;
   overflow-y: auto;
-  background: rgb(0 0 0 / 78%);
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(0);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition:
+    opacity var(--awin-transition-normal),
+    backdrop-filter var(--awin-transition-normal);
 }
 
 .job-modal-backdrop.is-visible {
+  backdrop-filter: blur(6px);
   opacity: 1;
 }
 
+.job-modal-backdrop.is-closing {
+  pointer-events: none;
+}
+
 .job-modal-backdrop .job-modal {
+  display: flex;
+  flex-direction: column;
   width: min(760px, 100%);
   max-height: 90vh;
-  overflow-y: auto;
+  overflow: hidden;
   color: #e2e2e2;
   background: #1b1b1b;
   border: 1px solid #3a3a3a;
   border-radius: 14px;
   transform: translateY(12px);
-  transition: transform 0.2s ease;
+  transition: transform var(--awin-transition-normal);
 }
 
 .job-modal-backdrop.is-visible .job-modal {
@@ -818,6 +880,7 @@
 }
 
 .job-modal-backdrop .job-modal .job-modal-header {
+  flex: 0 0 auto;
   position: relative;
   padding: 25px;
   border-bottom: 1px solid #353535;
@@ -851,14 +914,29 @@
   position: absolute;
   top: 18px;
   right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 35px;
   height: 35px;
+  padding: 0;
   color: #e2e2e2;
   background: #303030;
   border: 0;
   border-radius: 7px;
   font-size: 24px;
+  line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--awin-transition-normal),
+    color var(--awin-transition-normal),
+    transform var(--awin-transition-normal);
+}
+
+.job-modal-backdrop .job-modal .job-modal-close:hover {
+  color: var(--awin-color-primary);
+  background: #3a3a3a;
+  transform: rotate(90deg);
 }
 
 .job-modal-backdrop .job-modal .job-modal-meta {
@@ -876,6 +954,10 @@
   font-size: 13px;
 }
 
+.job-modal-backdrop .job-modal .job-modal-meta > .job-vacancies {
+  color: #f2ca50;
+}
+
 .job-modal-backdrop .job-modal .job-modal-meta img {
   width: 16px;
   height: 16px;
@@ -883,8 +965,11 @@
 
 .job-modal-backdrop .job-modal .job-modal-body {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 23px;
+  min-height: 0;
+  overflow-y: auto;
   padding: 25px;
 }
 
@@ -926,6 +1011,7 @@
 
 .job-modal-backdrop .job-modal .job-modal-footer {
   display: flex;
+  flex: 0 0 auto;
   justify-content: flex-end;
   gap: 10px;
   padding: 18px 25px;
@@ -941,6 +1027,10 @@
   border-radius: 7px;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--awin-transition-normal),
+    color var(--awin-transition-normal),
+    transform var(--awin-transition-normal);
 }
 
 .job-modal-backdrop .job-modal .job-modal-footer .job-modal-close-button {
@@ -948,9 +1038,17 @@
   background: #303030;
 }
 
+.job-modal-backdrop .job-modal .job-modal-footer .job-modal-close-button:hover {
+  background: #3a3a3a;
+}
+
 .job-modal-backdrop .job-modal .job-modal-footer .job-modal-apply {
   color: #3c2f00;
   background: #d4af37;
+}
+
+.job-modal-backdrop .job-modal .job-modal-footer .job-modal-apply:hover {
+  background: #f2ca50;
 }
 
 @media (width <= 900px) {
