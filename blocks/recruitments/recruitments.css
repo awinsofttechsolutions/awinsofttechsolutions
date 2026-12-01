@@ -637,6 +637,11 @@
   height: 2px;
   background: linear-gradient(90deg, #d4af37, transparent);
   opacity: 0.65;
+  transition: opacity var(--awin-transition-normal);
+}
+
+.recruitments.block .job-card:hover .job-card-accent {
+  opacity: 1;
 }
 
 .recruitments.block .job-card-heading {

@@ -406,6 +406,9 @@ function createSearchControls(block) {
   const searchCell = firstCells[0];
   const toggleCell = firstCells[1] || document.createElement('div');
   if (!firstCells[1]) firstRow.append(toggleCell);
+  const searchParagraph = [...searchCell.querySelectorAll('p')]
+    .find((item) => !item.querySelector('.icon'));
+  const searchPlaceholder = searchParagraph?.textContent.trim() || '';
 
   updateAuthoredIcon(searchCell);
   updateAuthoredIcon(toggleCell);
@@ -414,15 +417,12 @@ function createSearchControls(block) {
   searchInput.type = 'search';
   searchInput.id = `${instanceId}-search-input`;
   searchInput.className = 'jobs-search-input';
-  searchInput.placeholder = 'Role, skill, company (e.g. AEM Sites, Dispatcher, Meta)...';
+  if (searchPlaceholder) searchInput.placeholder = searchPlaceholder;
   searchInput.autocomplete = 'off';
   searchInput.setAttribute(
     'aria-label',
-    'Search jobs, roles, skills, or keywords',
+    searchPlaceholder || 'Search jobs, roles, skills, or keywords',
   );
-
-  const searchParagraph = [...searchCell.querySelectorAll('p')]
-    .find((item) => !item.querySelector('.icon'));
 
   if (searchParagraph) {
     searchParagraph.replaceWith(searchInput);
