@@ -166,7 +166,7 @@ main > .teaser-container > .teaser-wrapper {
   align-items: center;
   justify-content: center;
   border: var(--awin-border-width) solid var(--awin-color-primary);
-  border-radius: var(--awin-radius-md);
+  border-radius: var(--awin-radius-sm);
   background: var(--awin-color-primary);
   color: var(--awin-color-on-primary) !important;
   font-family: var(--awin-font-heading);
