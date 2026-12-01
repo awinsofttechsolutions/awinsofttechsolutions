@@ -942,25 +942,38 @@
 .job-modal-backdrop .job-modal .job-modal-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 9px;
   margin-top: 20px;
 }
 
 .job-modal-backdrop .job-modal .job-modal-meta > span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #c8c0b2;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #e2e2e2;
+  background: #252525;
+  border: 1px solid #353535;
+  border-radius: 7px;
   font-size: 13px;
 }
 
 .job-modal-backdrop .job-modal .job-modal-meta > .job-vacancies {
   color: #f2ca50;
+  background: rgb(242 202 80 / 8%);
+  border-color: rgb(242 202 80 / 20%);
+}
+
+.job-modal-backdrop .job-modal .job-modal-meta .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .job-modal-backdrop .job-modal .job-modal-meta img {
   width: 16px;
   height: 16px;
+  object-fit: contain;
 }
 
 .job-modal-backdrop .job-modal .job-modal-body {
