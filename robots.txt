@@ -5,5 +5,6 @@ Disallow: /nav
 Disallow: /footer
 Disallow: /pages/in-progress/
 Disallow: /pages/error-pages/
+Disallow: /pages/in-progress/sample
 
-Sitemap: https://awinsofttechsolutions.com/sitemap.xml
+Sitemap: https://www.awinsofttechsolutions.com/sitemap.xml
