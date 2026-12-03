@@ -22,22 +22,6 @@ const FIELDS = {
 
 const FILTERS = [
   {
-    key: 'mode',
-    field: FIELDS.mode,
-    label: 'Mode',
-    defaultLabel: 'All Modes',
-    icon: 'laptop-mac',
-    aliases: ['mode', 'work mode'],
-  },
-  {
-    key: 'type',
-    field: FIELDS.type,
-    label: 'Type',
-    defaultLabel: 'All Types',
-    icon: 'description',
-    aliases: ['type', 'employment type'],
-  },
-  {
     key: 'category',
     field: FIELDS.category,
     label: 'Category',
@@ -52,6 +36,22 @@ const FILTERS = [
     defaultLabel: 'All Locations',
     icon: 'location-on',
     aliases: ['location'],
+  },
+  {
+    key: 'type',
+    field: FIELDS.type,
+    label: 'Type',
+    defaultLabel: 'All Types',
+    icon: 'description',
+    aliases: ['type', 'employment type'],
+  },
+  {
+    key: 'mode',
+    field: FIELDS.mode,
+    label: 'Mode',
+    defaultLabel: 'All Modes',
+    icon: 'laptop-mac',
+    aliases: ['mode', 'work mode'],
   },
 ];
 
@@ -81,14 +81,14 @@ function getIconName(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-function getIcon(name, className = '') {
+function getIcon(name, className = '', basePath = ICON_BASE_PATH) {
   const iconName = getIconName(name);
   if (!iconName) return '';
 
   return `
     <span class="icon icon-${iconName} ${className}" aria-hidden="true">
       <img
-        src="${ICON_BASE_PATH}/${iconName}.png"
+        src="${basePath}/${iconName}.png"
         data-icon-name="${iconName}"
         alt=""
         width="18"
@@ -98,6 +98,20 @@ function getIcon(name, className = '') {
       >
     </span>
   `;
+}
+
+function getCategoryIcon(name, className = '') {
+  const iconName = normalize(name).startsWith('adobe')
+    ? 'adobe'
+    : getIconName(name);
+  return getIcon(iconName, className, `${ICON_BASE_PATH}/stacks`);
+}
+
+function getTechnologyIcon(name, className = '') {
+  const iconName = normalize(name).startsWith('adobe')
+    ? 'adobe'
+    : getIconName(name);
+  return getIcon(iconName, className, `${ICON_BASE_PATH}/stacks`);
 }
 
 function updateAuthoredIcon(cell) {
@@ -517,7 +531,7 @@ function createJobCard(job) {
       <div class="job-card-main">
         <div class="job-card-heading">
           <div class="job-role-icon">
-            ${getIcon(category, 'job-technology-icon')}
+            ${getTechnologyIcon(category, 'job-technology-icon')}
           </div>
           <div class="job-heading-content">
             <h2 class="job-title">${escapeHTML(title)}</h2>
@@ -530,8 +544,8 @@ function createJobCard(job) {
       <div class="job-card-footer">
         <div class="job-meta">
           ${location ? `<span class="job-meta-item">${getIcon('location')}<span>${escapeHTML(location)}</span></span>` : ''}
-          ${mode ? `<span class="job-meta-item">${getIcon('schedule')}<span>${escapeHTML(mode)}</span></span>` : ''}
           ${type ? `<span class="job-meta-item">${getIcon('work')}<span>${escapeHTML(type)}</span></span>` : ''}
+          ${mode ? `<span class="job-meta-item">${getIcon('schedule')}<span>${escapeHTML(mode)}</span></span>` : ''}
           ${experience ? `<span class="job-meta-item">${getIcon('experience')}<span>${escapeHTML(experience)}</span></span>` : ''}
           ${vacancies ? `<span class="job-meta-item job-vacancies">${getIcon('group')}<span>${escapeHTML(vacancies)} vacancies</span></span>` : ''}
         </div>
@@ -670,7 +684,7 @@ export default async function decorate(block) {
               data-category="${escapeHTML(category)}"
               aria-pressed="${isActive}"
             >
-              ${getIcon(category, 'jobs-category-icon')}
+              ${getCategoryIcon(category, 'jobs-category-icon')}
               <span class="jobs-category-name">${escapeHTML(category)}</span>
               <span class="jobs-category-count">${count}</span>
             </button>
@@ -864,8 +878,8 @@ export default async function decorate(block) {
             <button type="button" class="job-modal-close" aria-label="Close dialog">×</button>
             <div class="job-modal-meta">
               ${location ? `<span>${getIcon('location')}${escapeHTML(location)}</span>` : ''}
-              ${mode ? `<span>${getIcon('schedule')}${escapeHTML(mode)}</span>` : ''}
               ${type ? `<span>${getIcon('work')}${escapeHTML(type)}</span>` : ''}
+              ${mode ? `<span>${getIcon('schedule')}${escapeHTML(mode)}</span>` : ''}
               ${experience ? `<span>${getIcon('experience')}${escapeHTML(experience)}</span>` : ''}
               ${vacancies ? `<span class="job-vacancies">${getIcon('group')}${escapeHTML(vacancies)} vacancies</span>` : ''}
             </div>
