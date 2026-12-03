@@ -29,7 +29,7 @@
 .search ul.search-results {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(278px, 1fr));
-  gap: 24px;
+  gap: var(--awin-space-6);
   padding-left: 0;
   list-style: none;
 }
@@ -54,7 +54,7 @@
 
 .search ul.search-results > li .search-result-title,
 .search ul.search-results > li p {
-  padding: 0 16px;
+  padding: 0 var(--awin-space-4);
 }
 
 .search ul.search-results > li .search-result-title {

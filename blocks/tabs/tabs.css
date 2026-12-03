@@ -47,7 +47,7 @@
 
 .tabs .tabs-panel {
   margin-top: -1px;
-  padding: 24px;
+  padding: var(--awin-space-6);
   border: 1px solid var(--dark-color);
   overflow: auto;
 }

@@ -128,7 +128,7 @@
 
 .cards-container.two-columns .cards > ul > li {
   min-height: 430px;
-  padding: var(--awin-space-16);
+  padding: var(--awin-space-8);
   border: var(--awin-border-width) solid var(--awin-color-border);
   border-radius: var(--awin-radius-xl);
   background:
@@ -300,7 +300,12 @@
   }
 
   .cards-container.two-columns .cards > ul > li {
-    padding: var(--awin-space-12);
+    padding: var(--awin-space-6);
+  }
+
+  .cards-container.three-columns .cards > ul > li,
+  .cards-container.four-columns .cards > ul > li {
+    padding: var(--awin-space-6);
   }
 }
 
@@ -314,13 +319,13 @@
 
   .cards-container.two-columns .cards > ul > li {
     min-height: 350px;
-    padding: var(--awin-space-10);
+    padding: var(--awin-space-5);
   }
 
   .cards-container.three-columns .cards > ul > li,
   .cards-container.four-columns .cards > ul > li {
     min-height: 280px;
-    padding: var(--awin-space-8);
+    padding: var(--awin-space-5);
   }
 
   .cards-container.two-columns .cards-card-body h3 {
@@ -334,10 +339,13 @@
 }
 
 @media (width <= 450px) {
-  .cards-container.two-columns .cards > ul > li,
+  .cards-container.two-columns .cards > ul > li {
+    padding: var(--awin-space-4);
+  }
+
   .cards-container.three-columns .cards > ul > li,
   .cards-container.four-columns .cards > ul > li {
-    padding: var(--awin-space-8);
+    padding: var(--awin-space-4);
   }
 }
 

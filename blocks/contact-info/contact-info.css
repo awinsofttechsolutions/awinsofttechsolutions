@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-  gap: 28px 48px;
+  gap: 28px var(--awin-space-12);
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
@@ -502,7 +502,7 @@
   position: relative;
   min-width: 0;
   min-height: 290px;
-  padding: clamp(24px, 3vw, 48px);
+  padding: clamp(var(--awin-space-6), 3vw, var(--awin-space-12));
   overflow: hidden;
   border: 1px solid var(--awin-color-border);
   border-radius: var(--awin-radius-xl);
@@ -631,7 +631,7 @@
   appearance: none;
   width: 100%;
   min-height: 46px;
-  padding: 10px 34px 10px 4px;
+  padding: 10px 34px 10px var(--awin-space-1);
   border: 0;
   border-bottom: 1px solid var(--awin-color-border);
   border-radius: 0;
@@ -653,7 +653,7 @@
 }
 
 .contact-info-container .contact-form-field select.contact-form-input option {
-  padding: 12px;
+  padding: var(--awin-space-3);
   background-color: var(--awin-color-surface);
   color: var(--awin-color-text);
 }
@@ -1098,7 +1098,7 @@
   justify-content: space-between;
   width: 100%;
   min-height: 46px;
-  padding: 10px 4px;
+  padding: 10px var(--awin-space-1);
   border: 0;
   border-bottom: 1px solid var(--awin-color-border);
   border-radius: 0;
@@ -1155,7 +1155,7 @@
 .contact-info-container .awin-custom-select-option {
   display: block;
   width: 100%;
-  padding: 11px 12px;
+  padding: 11px var(--awin-space-3);
   border: 0;
   border-radius: var(--awin-radius-sm);
   background: transparent;

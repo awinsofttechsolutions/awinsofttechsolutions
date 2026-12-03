@@ -239,7 +239,7 @@ main > .teaser-container > .teaser-wrapper {
 .text-right.image-left .teaser.text-and-image > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--awin-space-16);
+  gap: var(--awin-space-12);
   align-items: center;
 }
 
@@ -628,7 +628,7 @@ main > .teaser-container > .teaser-wrapper {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: var(--awin-space-16);
+  gap: var(--awin-space-12);
   width: 100%;
 }
 

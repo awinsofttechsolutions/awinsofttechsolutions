@@ -53,8 +53,8 @@
 
 .carousel .carousel-slide .carousel-slide-content {
   z-index: 1;
-  margin: 68px;
-  padding: 16px;
+  margin: var(--awin-space-16);
+  padding: var(--awin-space-4);
   color: white;
   background-color: rgb(19 19 19 / 75%);
   position: relative;
@@ -65,8 +65,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 12px;
-  padding: 12px;
+  gap: 6px var(--awin-space-3);
+  padding: var(--awin-space-3);
   background-color: var(--light-color);
   line-height: 0;
 }
@@ -142,9 +142,9 @@
   }
 
   .carousel .carousel-slide .carousel-slide-content {
-    --slide-content-width: calc((100% - 184px) / 2);
+    --slide-content-width: calc((100% - 160px) / 2);
 
-    margin: 92px;
+    margin: var(--awin-space-20);
   }
 
   .carousel .carousel-slide .carousel-slide-content[data-align='justify'] {
