@@ -81,6 +81,26 @@ function getIconName(name) {
     .replace(/^-+|-+$/g, '');
 }
 
+function getCategoryAnchorId(name) {
+  return normalize(name).startsWith('adobe') ? 'adobe' : getIconName(name);
+}
+
+function getCategoryFromHash(categories) {
+  const anchorId = window.location.hash.slice(1).toLowerCase();
+  return categories.find((category) => getCategoryAnchorId(category) === anchorId) || '';
+}
+
+function getJobFromHash(jobs) {
+  const anchorId = window.location.hash.slice(1).toLowerCase();
+  return jobs.find((job) => getValue(job, FIELDS.id).toLowerCase() === anchorId) || null;
+}
+
+function setCategoryHash(category) {
+  const url = new URL(window.location.href);
+  url.hash = category ? getCategoryAnchorId(category) : '';
+  window.history.replaceState(null, '', url);
+}
+
 function getIcon(name, className = '', basePath = ICON_BASE_PATH) {
   const iconName = getIconName(name);
   if (!iconName) return '';
@@ -101,10 +121,7 @@ function getIcon(name, className = '', basePath = ICON_BASE_PATH) {
 }
 
 function getCategoryIcon(name, className = '') {
-  const iconName = normalize(name).startsWith('adobe')
-    ? 'adobe'
-    : getIconName(name);
-  return getIcon(iconName, className, `${ICON_BASE_PATH}/stacks`);
+  return getIcon(getCategoryAnchorId(name), className, `${ICON_BASE_PATH}/stacks`);
 }
 
 function getTechnologyIcon(name, className = '') {
@@ -526,7 +543,7 @@ function createJobCard(job) {
   const vacancies = getValue(job, FIELDS.vacancies);
 
   return `
-    <article class="job-card" data-job-id="${escapeHTML(id)}">
+    <article class="job-card" id="${escapeHTML(id)}" data-job-id="${escapeHTML(id)}">
       <div class="job-card-accent"></div>
       <div class="job-card-main">
         <div class="job-card-heading">
@@ -680,6 +697,7 @@ export default async function decorate(block) {
     return `
             <button
               type="button"
+              id="${getCategoryAnchorId(category)}"
               class="jobs-category${isActive ? ' is-active' : ''}"
               data-category="${escapeHTML(category)}"
               aria-pressed="${isActive}"
@@ -817,6 +835,7 @@ export default async function decorate(block) {
         syncFilterDropdown(select);
       });
       selectedCategory = '';
+      setCategoryHash('');
       updateResults();
     };
 
@@ -1008,6 +1027,7 @@ export default async function decorate(block) {
       select.addEventListener('change', () => {
         if (select === filterControls.category) {
           selectedCategory = '';
+          setCategoryHash('');
         }
         updateResults();
       });
@@ -1020,6 +1040,7 @@ export default async function decorate(block) {
       selectedCategory = button.dataset.category;
       filterControls.category.value = '';
       syncFilterDropdown(filterControls.category);
+      setCategoryHash(selectedCategory);
       updateResults();
     });
 
@@ -1036,6 +1057,7 @@ export default async function decorate(block) {
           searchInput.value = '';
         } else if (key === 'sidebar-category') {
           selectedCategory = '';
+          setCategoryHash('');
         } else if (filterControls[key]) {
           filterControls[key].value = '';
           syncFilterDropdown(filterControls[key]);
@@ -1084,8 +1106,50 @@ export default async function decorate(block) {
       ? result['jd-full-description'].data
       : [];
 
+    const categories = uniqueValues(allJobs, FIELDS.category);
+    selectedCategory = getCategoryFromHash(categories);
+    const initialJob = getJobFromHash(activeJobs);
     populateFilters();
     updateResults();
+
+    const scrollToSelectedCategory = () => {
+      if (!selectedCategory) return;
+      const categoryButton = categoriesEl.querySelector(`#${getCategoryAnchorId(selectedCategory)}`);
+      categoryButton?.scrollIntoView({ block: 'nearest' });
+    };
+
+    const scrollToJob = (job) => {
+      if (!job) return;
+      const jobId = getValue(job, FIELDS.id).toLowerCase();
+      const jobCard = [...listEl.querySelectorAll('.job-card')]
+        .find((card) => card.dataset.jobId.toLowerCase() === jobId);
+      jobCard?.scrollIntoView({ block: 'start' });
+    };
+
+    scrollToSelectedCategory();
+    scrollToJob(initialJob);
+    window.addEventListener('hashchange', () => {
+      const categoryFromHash = getCategoryFromHash(categories);
+      const jobFromHash = getJobFromHash(activeJobs);
+      if (!categoryFromHash && !jobFromHash && window.location.hash) return;
+
+      if (jobFromHash) {
+        searchInput.value = '';
+        Object.values(filterControls).forEach((select) => {
+          select.value = '';
+          syncFilterDropdown(select);
+        });
+        selectedCategory = '';
+      } else {
+        selectedCategory = categoryFromHash;
+        filterControls.category.value = '';
+        syncFilterDropdown(filterControls.category);
+      }
+
+      updateResults();
+      scrollToSelectedCategory();
+      scrollToJob(jobFromHash);
+    });
   } catch (error) {
     const list = block.querySelector('.jobs-list');
     const empty = block.querySelector('.jobs-empty');
