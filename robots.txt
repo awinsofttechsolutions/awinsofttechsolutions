@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /nav
+Disallow: /footer
+Disallow: /pages/in-progress/
+Disallow: /pages/error-pages/
+
+Sitemap: https://awinsofttechsolutions.com/sitemap.xml
