@@ -54,14 +54,22 @@ main > .section.service-card-container > .service-card-wrapper {
   padding: 2rem;
 }
 
-.service-card-main::before {
+.service-card-main::before,
+.service-card.one-column.service-card-stack::after {
   position: absolute;
-  top: 0;
   left: 0;
   width: 100%;
   height: 4px;
   background: linear-gradient(90deg, #d4af37, #ffdcc3, transparent);
   content: "";
+}
+
+.service-card-main::before {
+  top: 0;
+}
+
+.service-card.one-column.service-card-stack::after {
+  bottom: 0;
 }
 
 .service-card-main:hover,

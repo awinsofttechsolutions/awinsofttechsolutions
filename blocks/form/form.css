@@ -68,12 +68,6 @@
   color: var(--dark-color);
 }
 
-.form input[readonly]:focus,
-.form textarea[readonly]:focus,
-.form select[readonly]:focus {
-  outline: 0;
-}
-
 .form input[type='checkbox'],
 .form input[type='radio'] {
   width: unset;

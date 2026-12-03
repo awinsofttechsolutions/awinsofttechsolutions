@@ -411,9 +411,6 @@ function enableConditionals(form) {
 
         // update aria-controls attribute
         controllerInput.setAttribute('aria-controls', controlsArray.join(' '));
-
-        // set aria-controlledby on the controlled input
-        input.setAttribute('aria-controlledby', controllerInput.id);
       });
     }
   });
@@ -514,7 +511,10 @@ function enableSubmission(form, submit, fields) {
       const firstInvalid = form.querySelector(':invalid:not(fieldset)');
       if (firstInvalid) {
         firstInvalid.focus();
-        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'center',
+        });
         firstInvalid.setAttribute('aria-invalid', true);
       }
     }

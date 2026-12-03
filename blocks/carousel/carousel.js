@@ -9,13 +9,7 @@ function updateActiveSlide(slide) {
 
   slides.forEach((aSlide, idx) => {
     aSlide.setAttribute('aria-hidden', idx !== slideIndex);
-    aSlide.querySelectorAll('a').forEach((link) => {
-      if (idx !== slideIndex) {
-        link.setAttribute('tabindex', '-1');
-      } else {
-        link.removeAttribute('tabindex');
-      }
-    });
+    aSlide.toggleAttribute('inert', idx !== slideIndex);
   });
 
   const indicators = block.querySelectorAll('.carousel-slide-indicator');
@@ -37,11 +31,10 @@ function showSlide(block, slideIndex = 0) {
   if (slideIndex >= slides.length) realSlideIndex = 0;
   const activeSlide = slides[realSlideIndex];
 
-  activeSlide.querySelectorAll('a').forEach((link) => link.removeAttribute('tabindex'));
   block.querySelector('.carousel-slides').scrollTo({
     top: 0,
     left: activeSlide.offsetLeft,
-    behavior: 'smooth',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   });
 }
 
@@ -86,7 +79,8 @@ function createSlide(row, slideIndex, carouselId) {
 
   const labeledBy = slide.querySelector('h1, h2, h3, h4, h5, h6');
   if (labeledBy) {
-    slide.setAttribute('aria-labelledby', labeledBy.getAttribute('id'));
+    if (!labeledBy.id) labeledBy.id = `${slide.id}-label`;
+    slide.setAttribute('aria-labelledby', labeledBy.id);
   }
 
   return slide;
@@ -143,6 +137,18 @@ export default async function decorate(block) {
     }
     row.remove();
   });
+
+  const firstSlide = slidesWrapper.firstElementChild;
+  if (firstSlide) {
+    const heading = firstSlide.querySelector('h1, h2, h3, h4, h5, h6');
+    if (heading) {
+      if (!heading.id) heading.id = `${block.id}-label`;
+      block.setAttribute('aria-labelledby', heading.id);
+    } else {
+      block.setAttribute('aria-label', placeholders.carousel || 'Carousel');
+    }
+    updateActiveSlide(firstSlide);
+  }
 
   container.append(slidesWrapper);
   block.prepend(container);
