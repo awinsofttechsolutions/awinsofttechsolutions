@@ -87,9 +87,9 @@
     --awin-reading-width: 720px;
     --awin-page-gutter: 24px;
     --awin-page-gutter-mobile: 20px;
-    --awin-section-spacing: 120px;
-    --awin-section-spacing-tablet: 80px;
-    --awin-section-spacing-mobile: 56px;
+    --awin-section-spacing: 64px;
+    --awin-section-spacing-tablet: 48px;
+    --awin-section-spacing-mobile: 32px;
     --awin-radius-sm: 4px;
     --awin-radius-md: 8px;
     --awin-radius-lg: 12px;
@@ -273,7 +273,7 @@ small {
         --awin-text-h5: 19px;
         --awin-text-h6: 13px;
         --awin-page-gutter: 24px;
-        --awin-section-spacing: 80px;
+        --awin-section-spacing: 48px;
     }
 }
 
@@ -288,7 +288,7 @@ small {
         --awin-text-h6: 12px;
         --awin-text-body: 15px;
         --awin-page-gutter: 20px;
-        --awin-section-spacing: 56px;
+        --awin-section-spacing: 32px;
     }
 }
 
