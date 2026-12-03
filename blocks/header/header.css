@@ -238,7 +238,7 @@
 /* Tablet */
 @media (width <= 1000px) and (width > 768px) {
   .header .nav-wrapper {
-    padding: 0 var(--awin-space-6);
+    padding: 0 var(--awin-page-gutter);
   }
 
   .header .logo img {
@@ -274,7 +274,7 @@
 
   .header .nav-wrapper {
     height: auto;
-    padding: var(--awin-space-3) var(--awin-space-5);
+    padding: var(--awin-space-3) var(--awin-page-gutter);
   }
 
   .header #nav {
@@ -369,7 +369,7 @@
 /* Small mobile */
 @media (width <= 480px) {
   .header .nav-wrapper {
-    padding: var(--awin-space-3) var(--awin-space-4);
+    padding: var(--awin-space-3) var(--awin-page-gutter);
   }
 
   .header #nav {

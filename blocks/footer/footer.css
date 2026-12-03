@@ -9,7 +9,7 @@
 .footer {
   width: 100%;
   margin: 0;
-  padding: var(--awin-space-20) 0 0;
+  padding: var(--awin-section-spacing) 0 0;
   box-sizing: border-box;
   background: var(--awin-color-surface-lowest);
   color: var(--awin-color-text);
@@ -20,11 +20,11 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   align-items: start;
-  gap: var(--awin-space-12) var(--awin-space-20);
+  gap: var(--awin-space-8) var(--awin-space-12);
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: 0 var(--awin-space-16);
+  padding: 0 var(--awin-page-gutter);
   box-sizing: border-box;
 }
 
@@ -164,7 +164,7 @@
 .footer-note-container {
   grid-column: 1 / -1;
   margin: var(--awin-space-8) 0 0;
-  padding: var(--awin-space-8) 0 28px;
+  padding: var(--awin-space-8) 0 var(--awin-space-8);
   border-top: var(--awin-border-width) solid var(--awin-color-border);
   box-sizing: border-box;
 }
@@ -191,28 +191,18 @@
 }
 
 @media (width <= 900px) {
-  .footer {
-    padding-top: var(--awin-space-16);
-  }
-
   .footer > div {
-    padding: 0 var(--awin-space-10);
     grid-template-columns: 1.5fr 1fr 1fr;
-    column-gap: var(--awin-space-10);
+    column-gap: var(--awin-space-8);
   }
 }
 
 @media (width <= 700px) {
-  .footer {
-    padding-top: 60px;
-  }
-
   .footer > div {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--awin-space-10);
-    padding: 0 var(--awin-page-gutter-mobile);
+    gap: var(--awin-space-8);
     text-align: center;
   }
 
@@ -298,11 +288,6 @@
 }
 
 @media (width <= 450px) {
-  .footer > div {
-    padding: 0 16px;
-    gap: 36px;
-  }
-
   .footer-logo-text p {
     font-size: var(--awin-text-body-small);
   }
