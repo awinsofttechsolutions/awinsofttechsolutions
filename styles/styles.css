@@ -1,6 +1,10 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
+@view-transition {
+    navigation: auto;
+}
+
 :root {
     color-scheme: dark;
 
@@ -166,6 +170,67 @@ a:hover {
     color: var(--awin-color-secondary);
 }
 
+.page-navigation-overlay {
+    position: fixed;
+    z-index: var(--awin-z-toast);
+    display: grid;
+    place-items: center;
+    inset: 0;
+    background: rgb(19 19 19 / 92%);
+    backdrop-filter: blur(3px);
+    opacity: 1;
+    transition: opacity var(--awin-transition-fast);
+}
+
+.page-navigation-overlay.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.page-navigation-overlay-content {
+    display: grid;
+    justify-items: center;
+    gap: var(--awin-space-4);
+    padding: var(--awin-space-6);
+}
+
+.page-navigation-overlay-logo {
+    display: block;
+    width: min(180px, 60vw);
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.page-navigation-overlay-brand {
+    color: var(--awin-color-text-secondary);
+    font-size: var(--awin-text-h4);
+    font-weight: var(--awin-weight-semibold);
+}
+
+.page-navigation-overlay-shimmer {
+    position: relative;
+    width: min(240px, 60vw);
+    height: 4px;
+    overflow: hidden;
+    background: var(--awin-color-surface-high);
+    border-radius: var(--awin-radius-full);
+}
+
+.page-navigation-overlay-shimmer::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--awin-color-primary), transparent);
+    content: "";
+    transform: translateX(-100%);
+    animation: page-navigation-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes page-navigation-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
 button {
     cursor: pointer;
 }
@@ -293,9 +358,22 @@ small {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .page-navigation-overlay {
+        backdrop-filter: none;
+        transition: none;
+    }
+
+    .page-navigation-overlay-shimmer::after {
+        animation: none;
+        transform: none;
+    }
+
     *,
     *::before,
-    *::after {
+    *::after,
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;

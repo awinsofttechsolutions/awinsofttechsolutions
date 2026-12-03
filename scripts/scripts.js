@@ -37,6 +37,150 @@ if (window.trustedTypes && window.trustedTypes.createPolicy) {
   });
 }
 
+const NAVIGATION_PENDING_KEY = 'awin-navigation-pending';
+const COMPANY_LOGO_URL = 'https://awinsofttechsolutions.com/media_12174a65d13d4669f60d45fa16899061b3651fb96.png';
+let navigationOverlay;
+let navigationOverlayDelay;
+let navigationCleanupTimeout;
+let pageIsLeaving = false;
+
+function reportStorageError(error) {
+  // eslint-disable-next-line no-console
+  console.warn('Navigation loading state could not be stored.', error);
+}
+
+function showNavigationOverlay() {
+  if (navigationOverlay || !document.body) return;
+
+  navigationOverlay = document.createElement('div');
+  navigationOverlay.className = 'page-navigation-overlay';
+  navigationOverlay.setAttribute('role', 'status');
+  navigationOverlay.setAttribute('aria-live', 'polite');
+  navigationOverlay.setAttribute('aria-atomic', 'true');
+  navigationOverlay.setAttribute('aria-label', 'Loading AWIN Softtech Solutions');
+
+  const content = document.createElement('div');
+  content.className = 'page-navigation-overlay-content';
+
+  const logo = document.createElement('img');
+  logo.className = 'page-navigation-overlay-logo';
+  logo.alt = '';
+  logo.src = COMPANY_LOGO_URL;
+  logo.addEventListener('error', () => {
+    const brand = document.createElement('span');
+    brand.className = 'page-navigation-overlay-brand';
+    brand.textContent = 'AWIN Softtech Solutions';
+    logo.replaceWith(brand);
+  }, { once: true });
+  content.append(logo);
+
+  const shimmer = document.createElement('span');
+  shimmer.className = 'page-navigation-overlay-shimmer';
+  shimmer.setAttribute('aria-hidden', 'true');
+
+  content.append(shimmer);
+  navigationOverlay.append(content);
+  document.body.append(navigationOverlay);
+}
+
+function hideNavigationOverlay() {
+  window.clearTimeout(navigationOverlayDelay);
+  navigationOverlayDelay = undefined;
+
+  if (!navigationOverlay) return;
+
+  const overlay = navigationOverlay;
+  navigationOverlay = undefined;
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.classList.add('is-hidden');
+  window.setTimeout(() => overlay.remove(), 180);
+}
+
+function clearPendingNavigation() {
+  try {
+    sessionStorage.removeItem(NAVIGATION_PENDING_KEY);
+  } catch (error) {
+    reportStorageError(error);
+  }
+}
+
+function consumePendingNavigation() {
+  try {
+    const storedState = sessionStorage.getItem(NAVIGATION_PENDING_KEY);
+    sessionStorage.removeItem(NAVIGATION_PENDING_KEY);
+    if (!storedState) return false;
+
+    const state = JSON.parse(storedState);
+    const startedAt = typeof state === 'number' ? state : state?.startedAt;
+    if (typeof startedAt !== 'number' || startedAt <= 0 || Date.now() - startedAt >= 30000) {
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    reportStorageError(error);
+    return false;
+  }
+}
+
+function showOverlayForNavigation(event) {
+  if (
+    event.defaultPrevented
+    || event.button !== 0
+    || event.metaKey
+    || event.ctrlKey
+    || event.shiftKey
+    || event.altKey
+  ) return;
+
+  const link = event.target instanceof Element
+    ? event.target.closest('a[href]')
+    : null;
+  if (!link || link.hasAttribute('download')) return;
+  if (link.target && link.target.toLowerCase() !== '_self') return;
+
+  const destination = new URL(link.href, window.location.href);
+  if (!['http:', 'https:'].includes(destination.protocol)) return;
+  if (destination.origin !== window.location.origin) return;
+  if (
+    destination.pathname === window.location.pathname
+    && destination.search === window.location.search
+  ) return;
+
+  const currentUrl = window.location.href;
+  try {
+    sessionStorage.setItem(NAVIGATION_PENDING_KEY, String(Date.now()));
+  } catch (error) {
+    reportStorageError(error);
+  }
+
+  showNavigationOverlay();
+  window.clearTimeout(navigationCleanupTimeout);
+  navigationCleanupTimeout = window.setTimeout(() => {
+    if (!pageIsLeaving && window.location.href === currentUrl) {
+      clearPendingNavigation();
+      hideNavigationOverlay();
+    }
+  }, 3000);
+}
+
+function initializeNavigationOverlay() {
+  document.addEventListener('click', showOverlayForNavigation);
+  window.addEventListener('pagehide', () => {
+    pageIsLeaving = true;
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    pageIsLeaving = false;
+    clearPendingNavigation();
+    hideNavigationOverlay();
+  });
+
+  if (consumePendingNavigation()) {
+    navigationOverlayDelay = window.setTimeout(showNavigationOverlay, 120);
+  }
+}
+
 /**
  * load fonts.css and set a session storage flag
  */
@@ -215,9 +359,14 @@ function loadDelayed() {
 }
 
 async function loadPage() {
-  await loadEager(document);
-  await loadLazy(document);
-  loadDelayed();
+  try {
+    await loadEager(document);
+    await loadLazy(document);
+    loadDelayed();
+  } finally {
+    hideNavigationOverlay();
+  }
 }
 
+initializeNavigationOverlay();
 loadPage();
