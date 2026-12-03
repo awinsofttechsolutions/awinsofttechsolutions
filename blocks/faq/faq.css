@@ -12,7 +12,7 @@
     width: 100%;
     max-width: 800px;
     margin: 0 auto;
-    padding: var(--awin-space-16) var(--awin-page-gutter) var(--awin-space-20);
+    padding: var(--awin-section-spacing) var(--awin-page-gutter);
 }
 
 .faq-container .faq {
@@ -265,7 +265,6 @@
 @media (width >= 1024px) {
     .faq-container .faq-wrapper {
         max-width: 800px;
-        padding: var(--awin-space-16) var(--awin-page-gutter) var(--awin-space-20);
     }
 
     .faq-container .faq-header {
@@ -280,7 +279,6 @@
 @media (width >= 768px) and (width <= 1023px) {
     .faq-container .faq-wrapper {
         max-width: 760px;
-        padding: var(--awin-space-16) var(--awin-space-8) var(--awin-space-16);
     }
 
     .faq-container .faq-header {
@@ -301,7 +299,6 @@
 @media (width <= 767px) {
     .faq-container .faq-wrapper {
         max-width: 100%;
-        padding: var(--awin-section-spacing-mobile) var(--awin-page-gutter-mobile) 60px;
     }
 
     .faq-container .faq-header {
@@ -346,10 +343,6 @@
 }
 
 @media (width <= 480px) {
-    .faq-container .faq-wrapper {
-        padding: 44px 16px 52px;
-    }
-
     .faq-container .faq-header {
         margin-bottom: 22px;
     }

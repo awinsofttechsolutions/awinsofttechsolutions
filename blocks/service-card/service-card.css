@@ -6,7 +6,7 @@ main > .section.service-card-container {
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: var(--awin-space-8) var(--awin-page-gutter);
+  padding: var(--awin-section-spacing) var(--awin-page-gutter);
 }
 
 main > .section.service-card-container > .service-card-wrapper {
@@ -321,10 +321,6 @@ main > .section.service-card-container > .service-card-wrapper {
 }
 
 @media (width <= 600px) {
-  main > .section.service-card-container {
-    padding: var(--awin-space-8) var(--awin-page-gutter-mobile);
-  }
-
   .service-card {
     gap: 1.5rem;
   }

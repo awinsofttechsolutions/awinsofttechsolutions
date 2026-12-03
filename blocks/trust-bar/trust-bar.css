@@ -13,7 +13,7 @@
     width: 100%;
     max-width: var(--awin-container-width);
     margin: 0 auto;
-    padding: 0 var(--awin-space-16);
+    padding: 0 var(--awin-page-gutter);
     box-sizing: border-box;
 }
 
@@ -80,11 +80,6 @@
 }
 
 @media (width <= 1000px) {
-    .trust-bar-wrapper {
-        padding-left: var(--awin-space-10);
-        padding-right: var(--awin-space-10);
-    }
-
     .trust-bar {
         padding-top: 28px;
         padding-bottom: 28px;
@@ -102,11 +97,6 @@
 }
 
 @media (width <= 800px) {
-    .trust-bar-wrapper {
-        padding-left: var(--awin-space-8);
-        padding-right: var(--awin-space-8);
-    }
-
     .trust-bar li {
         padding-left: var(--awin-space-2);
         padding-right: var(--awin-space-2);
@@ -116,12 +106,6 @@
 }
 
 @media (width <= 700px) {
-    .trust-bar-wrapper {
-        max-width: none;
-        padding-left: var(--awin-page-gutter-mobile);
-        padding-right: var(--awin-page-gutter-mobile);
-    }
-
     .trust-bar {
         padding-top: var(--awin-space-6);
         padding-bottom: var(--awin-space-6);
@@ -148,11 +132,6 @@
 }
 
 @media (width <= 450px) {
-    .trust-bar-wrapper {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
     .trust-bar {
         padding-top: var(--awin-space-5);
         padding-bottom: var(--awin-space-5);

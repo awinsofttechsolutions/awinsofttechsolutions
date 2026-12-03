@@ -7,14 +7,14 @@
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: 0 var(--awin-page-gutter);
+  padding: var(--awin-section-spacing) var(--awin-page-gutter);
   box-sizing: border-box;
 }
 
 .recruitments.block {
   width: 100%;
-  margin: 0 0 var(--awin-space-16);
-  padding: var(--awin-space-12) 0 0;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
   color: var(--awin-color-text);
   font-family: var(--awin-font-body);
@@ -1183,11 +1183,6 @@
   }
 }
 
-@media (width <= 600px) {
-  .recruitments-container > .recruitments-wrapper {
-    padding: 0 var(--awin-page-gutter-mobile);
-  }
-}
 
 @media (width <= 400px) {
   .recruitments.block .jobs-filter-row {

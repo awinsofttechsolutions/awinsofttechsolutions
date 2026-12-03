@@ -14,7 +14,7 @@ main > .homepage-teaser-container > .homepage-teaser-wrapper {
   max-width: 1280px !important;
   min-height: 660px;
   margin: 0 auto !important;
-  padding: 90px 32px !important;
+  padding: var(--awin-section-spacing) var(--awin-page-gutter) !important;
   position: relative;
   box-sizing: border-box;
 }
@@ -179,11 +179,6 @@ main > .homepage-teaser-container > .homepage-teaser-wrapper {
 }
 
 @media (width <= 1300px) {
-  main > .homepage-teaser-container > .homepage-teaser-wrapper {
-    padding-left: 40px !important;
-    padding-right: 40px !important;
-  }
-
   .homepage-teaser > div > div {
     width: 55%;
   }
@@ -206,7 +201,6 @@ main > .homepage-teaser-container > .homepage-teaser-wrapper {
     width: 100%;
     max-width: 100% !important;
     min-height: auto;
-    padding: 70px 20px 80px !important;
   }
 
   .homepage-teaser > div > div {

@@ -11,7 +11,7 @@
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: 0 var(--awin-page-gutter);
+  padding: var(--awin-section-spacing) var(--awin-page-gutter);
 }
 
 .text-container .text {
@@ -291,10 +291,6 @@
 }
 
 @media (width <= 600px) {
-  .text-container > .text-wrapper {
-    padding: 0 var(--awin-page-gutter-mobile);
-  }
-
   .text-container .text > div {
     min-height: auto;
   }

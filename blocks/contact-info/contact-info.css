@@ -12,7 +12,7 @@
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: var(--awin-space-12) var(--awin-page-gutter);
+  padding: var(--awin-section-spacing) var(--awin-page-gutter);
   background: var(--awin-color-background);
   color: var(--awin-color-text);
   box-sizing: border-box;
@@ -969,7 +969,6 @@
 @media (width <= 900px) {
   .contact-info-container.contact-two-column {
     column-gap: 28px;
-    padding: var(--awin-space-10) var(--awin-page-gutter-mobile);
   }
 
   .contact-info-container .contact-office {
@@ -993,7 +992,6 @@
   .contact-info-container.contact-two-column {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
-    padding: var(--awin-space-8) 16px;
   }
 
   .contact-info-container .contact-column-left-group,

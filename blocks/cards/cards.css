@@ -2,7 +2,7 @@
   width: 100%;
   max-width: var(--awin-container-width);
   margin: 0 auto;
-  padding: var(--awin-space-20) var(--awin-space-8);
+  padding: var(--awin-section-spacing) var(--awin-page-gutter);
   box-sizing: border-box;
 }
 
@@ -305,10 +305,6 @@
 }
 
 @media (width <= 700px) {
-  .cards-container {
-    padding: 64px var(--awin-page-gutter-mobile);
-  }
-
   .cards-container.two-columns .cards > ul,
   .cards-container.three-columns .cards > ul,
   .cards-container.four-columns .cards > ul {
@@ -338,11 +334,6 @@
 }
 
 @media (width <= 450px) {
-  .cards-container {
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
   .cards-container.two-columns .cards > ul > li,
   .cards-container.three-columns .cards > ul > li,
   .cards-container.four-columns .cards > ul > li {
