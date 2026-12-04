@@ -103,6 +103,23 @@ main > .teaser-container > .teaser-wrapper {
   z-index: 10;
 }
 
+.teaser.text-and-image .teaser-content h6 {
+  display: inline-block;
+  margin: 0 0 var(--awin-space-4);
+  padding: 6px var(--awin-space-3);
+  color: var(--awin-color-primary);
+  font-family: var(--awin-font-heading);
+  font-size: var(--awin-text-h6);
+  font-weight: var(--awin-weight-bold);
+  line-height: 1.4;
+  letter-spacing: var(--awin-letter-widest);
+  text-align: center;
+  text-transform: uppercase;
+  background: var(--awin-color-primary-glow);
+  border: var(--awin-border-width) solid rgb(242 202 80 / 20%);
+  border-radius: var(--awin-radius-full);
+}
+
 .teaser.text-and-image h3 {
   margin: 0;
   color: var(--awin-color-text);
@@ -1074,4 +1091,24 @@ main > .teaser-container > .teaser-wrapper {
     min-height: 540px;
   }
 }
+
+.teaser-container.image-background
+  .teaser.text-and-image.text-center
+  .teaser-content {
+  text-align: center;
+}
+
+.teaser-container.image-background
+  .teaser.text-and-image.text-center
+  .teaser-content p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.teaser-container.image-background
+  .teaser.text-and-image.text-center
+  .teaser-buttons {
+  justify-content: center;
+}
+
 /* stylelint-enable no-descending-specificity */
